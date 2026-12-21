@@ -58,8 +58,13 @@ export const Footer = memo(function Footer() {
       icon: <TwitterIcon />,
     },
     {
-      href: "https://github.com/better-lyrics/better-lyrics/blob/master/PRIVACY.md",
+      href: "/privacy",
       label: "Privacy",
+      group: "general",
+    },
+    {
+      href: "/terms",
+      label: "Terms",
       group: "general",
     },
     {
@@ -93,7 +98,7 @@ export const Footer = memo(function Footer() {
       </h4>
       <div className="flex flex-col items-center justify-between gap-2 mt-6 md:items-end md:mt-0">
         <div className="flex flex-col items-center gap-2 md:items-end">
-          <nav className="z-10 flex gap-4 md:ml-auto md:gap-6">
+          <nav className="z-10 flex flex-wrap justify-center gap-3 md:ml-auto md:gap-6">
             {links
               .filter((item) => item.group === "general")
               .map((link) => (

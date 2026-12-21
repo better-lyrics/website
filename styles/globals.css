@@ -205,3 +205,41 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+.legal-document {
+  @apply text-base leading-7 text-gray-700 sm:text-lg sm:leading-8;
+  overflow-wrap: anywhere;
+}
+
+.legal-document h1 {
+  @apply text-4xl font-black tracking-tight text-gray-950 sm:text-5xl;
+}
+
+.legal-document h1 + p strong {
+  @apply text-sm font-medium text-gray-500;
+}
+
+.legal-document h2 {
+  @apply mt-12 scroll-mt-8 text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl;
+}
+
+.legal-document p,
+.legal-document ul {
+  @apply mt-4;
+}
+
+.legal-document ul {
+  @apply list-disc space-y-3 pl-6;
+}
+
+.legal-document strong {
+  @apply font-bold text-gray-950;
+}
+
+.legal-document a {
+  @apply font-medium text-violet-800 underline decoration-violet-300 underline-offset-4 hover:decoration-current;
+}
+
+.legal-document code {
+  @apply rounded bg-gray-100 px-1 text-[0.9em] text-gray-900;
+}
