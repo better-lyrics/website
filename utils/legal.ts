@@ -4,6 +4,11 @@ import { join } from "node:path";
 import MarkdownIt from "markdown-it";
 
 const repo = "better-lyrics/better-lyrics";
+// Preview both documents from better-lyrics/better-lyrics#1150 before they land on master.
+const revision =
+  process.env.WORKERS_CI_BRANCH === "feat/legal-pages"
+    ? "b9fdf9324fd8259623de9381fca6f7d1764b99fc"
+    : "master";
 const documents = { privacy: "PRIVACY.md", terms: "TERMS.md" } as const;
 
 async function readDocument(file: string) {
@@ -13,7 +18,7 @@ async function readDocument(file: string) {
   }
 
   const response = await fetch(
-    `https://raw.githubusercontent.com/${repo}/master/${file}`,
+    `https://raw.githubusercontent.com/${repo}/${revision}/${file}`,
     { signal: AbortSignal.timeout(15000) }
   );
   if (!response.ok) {
@@ -28,7 +33,7 @@ function documentLink(href: string) {
   const [file, fragment] = path.split("#");
   const route = Object.entries(documents).find(([, name]) => name === file);
   if (route) return `/${route[0]}${fragment ? "#" + fragment : ""}`;
-  return `https://github.com/${repo}/blob/master/${path}`;
+  return `https://github.com/${repo}/blob/${revision}/${path}`;
 }
 
 // Only run during static generation. The browser receives the rendered article.
