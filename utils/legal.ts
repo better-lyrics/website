@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import MarkdownIt from "markdown-it";
@@ -7,12 +6,12 @@ const repo = "better-lyrics/better-lyrics";
 const documents = { privacy: "PRIVACY.md", terms: "TERMS.md" } as const;
 
 async function readDocument(file: string) {
-  const checkout = process.env.BETTER_LYRICS_DIR || "../better-lyrics";
-  if (process.env.BETTER_LYRICS_DIR || existsSync(join(checkout, "PRIVACY.md"))) {
+  const revision = process.env.BETTER_LYRICS_REVISION;
+  if (!revision) {
+    const checkout = process.env.BETTER_LYRICS_DIR || "../better-lyrics";
     return readFile(join(checkout, file), "utf8");
   }
 
-  const revision = process.env.BETTER_LYRICS_REVISION || "master";
   const response = await fetch(
     `https://raw.githubusercontent.com/${repo}/${revision}/${file}`,
     { signal: AbortSignal.timeout(15000) }

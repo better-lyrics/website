@@ -9,8 +9,11 @@ const nextConfig = {
 };
 
 module.exports = (phase) => {
-  if (phase !== PHASE_PRODUCTION_BUILD || process.env.BETTER_LYRICS_DIR || existsSync("../better-lyrics/PRIVACY.md")) {
-    return nextConfig;
+  const hasBothDocuments =
+    existsSync("../better-lyrics/PRIVACY.md") && existsSync("../better-lyrics/TERMS.md");
+  if (process.env.BETTER_LYRICS_DIR || hasBothDocuments) return nextConfig;
+  if (phase !== PHASE_PRODUCTION_BUILD) {
+    return { ...nextConfig, env: { BETTER_LYRICS_REVISION: "master" } };
   }
 
   // GitHub can cache individual branch URLs past a deploy hook. Pin both files
