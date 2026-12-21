@@ -4,7 +4,6 @@ import { cn } from "@/utils/functions";
 import type { FaqEntry } from "@/types/landing";
 
 const GITHUB_REPO_URL = "https://github.com/better-lyrics/better-lyrics";
-const PRIVACY_POLICY_URL = `${GITHUB_REPO_URL}/blob/master/PRIVACY.md`;
 const COMPOSER_URL = "https://composer.betterlyrics.org";
 const UNISON_URL = "https://unison.betterlyrics.org";
 const GITHUB_SPONSORS_URL = "https://github.com/sponsors/boidushya";
@@ -96,10 +95,11 @@ const faqEntries: FaqEntry[] = [
     question: "What data does Better Lyrics collect?",
     answer: (
       <>
-        Only what it needs to find lyrics: the song title, artist, album and
-        video ID. Your IP address is used temporarily to send the lyrics back,
-        and request logs are deleted within 7 days. Nothing is sold. Read the
-        full <AnswerLink href={PRIVACY_POLICY_URL}>privacy policy</AnswerLink>.
+        Better Lyrics sends song details to find lyrics. When it checks
+        Unison, it also sends a persistent ID, even if you never contribute.
+        We keep API request logs for at most 7 days and never sell or monetize
+        your personal data. Read our{" "}
+        <AnswerLink href="/privacy">privacy policy</AnswerLink>.
       </>
     ),
   },

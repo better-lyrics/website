@@ -18,6 +18,12 @@ You can start editing the page by modifying `pages/index.tsx`. The page auto-upd
 
 The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
 
+## Legal pages
+
+The static build generates `/privacy` and `/terms` from [the extension repository](https://github.com/better-lyrics/better-lyrics). Edit `PRIVACY.md` and `TERMS.md` there. The build reads a sibling `../better-lyrics` checkout when available. Set `BETTER_LYRICS_DIR` to use another local checkout. Standalone builds fetch the files from the extension’s `master` branch. Both documents must exist before the first production build.
+
+To rebuild automatically when either document changes, create a [Cloudflare deploy hook](https://developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks/) for the website’s `master` branch. Store its URL as the `WEBSITE_DEPLOY_HOOK_URL` Actions secret in the extension repository. The **Rebuild website legal pages** workflow can also be triggered manually.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
